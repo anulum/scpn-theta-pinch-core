@@ -26,11 +26,9 @@ SCPN-THETA-PINCH-CORE — README illustration metadata
           <rdf:li>SCPN-THETA-PINCH-CORE</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>fusion device</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:8d419bda0a0eaf4f2a633791a247394c196f728edc5c5b4c82ea4cbca0cfec7e</dc:identifier>
-      <dc:source>Original illustration urn:sha256:a085c7a55e82d792ab8aa1a11605352dea138dd5b2d5c362e6dfa2d8e2971b59. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>
