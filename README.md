@@ -10,7 +10,7 @@ SCPN Theta Pinch Core — README
 
 <div align="center">
   <img src="docs/assets/repo_header.png"
-       alt="SCPN Theta Pinch Core — Azimuthal Current, Axial Field">
+       alt="An axial field and a circumferential current mark a theta-pinch column.">
 </div>
 
 # SCPN Theta Pinch Core
@@ -23,6 +23,7 @@ SCPN Theta Pinch Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20Theta%20Pinch%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for theta-pinch fusion systems within the
 SCPN Reactor Systems Research Group. This repository is the designated
@@ -112,6 +113,78 @@ parameter set describes or validates any real machine. Coil-geometry and fuel-cy
 facets, not separate claims. No capability has reached any
 evidence-maturity state beyond `computational_prototype`.
 
+## Installation
+
+The package needs Python 3.12 or later. It is installed from this
+repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-theta-pinch-core @ git+https://github.com/anulum/scpn-theta-pinch-core.git@v0.1.0"
+```
+
+The optional CAD back-end (B-rep geometry and STEP export) is the `cad`
+extra; it also needs the host's OpenGL utility library (`libglu1-mesa` on
+Debian and Ubuntu):
+
+```bash
+python -m pip install "scpn-theta-pinch-core[cad] @ git+https://github.com/anulum/scpn-theta-pinch-core.git@v0.1.0"
+```
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first, and both packages are then built without build
+isolation, so pip fetches nothing unhashed:
+
+```bash
+git clone --branch v0.1.0 https://github.com/anulum/scpn-theta-pinch-core.git
+cd scpn-theta-pinch-core
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --require-hashes -r requirements-kernels.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Validate a synthetic theta-pinch configuration and evaluate the level-0
+sharp-boundary pressure balance of its compression coil: the plasma beta
+and the ion temperature it implies at a declared deuteron density of
+10^22 m^-3, with equal ion and electron temperatures. The parameter set
+describes no real machine; the registry pin is the one this repository
+binds to.
+
+```python
+from scpn_theta_pinch_core import configuration_from_record
+from scpn_theta_pinch_core.physics import DEUTERON_MASS_KG, sharp_boundary_state
+
+record = {
+    "identifier": "theta_pinch",
+    "coil": {"coil_field_t": 1.0, "coil_radius_m": 0.1, "coil_length_m": 1.0},
+    "plasma": {"plasma_pressure_pa": 3.0e5},
+    "registry": {
+        "version": "1.0.0",
+        "digest_sha256": "786d9542ce76c56dd7748fa948b17efed6c073525e527ce90e6d5e29a2d00090",
+    },
+}
+configuration = configuration_from_record(record)
+print(configuration.digest_sha256())
+state = sharp_boundary_state(
+    configuration, ion_mass_kg=DEUTERON_MASS_KG, ion_density_per_m3=1.0e22
+)
+print(f"beta {state.beta:.2f}, ion temperature {state.ion_temperature_ev:.0f} eV")
+```
+
+It prints the configuration digest, the beta and the ion temperature:
+
+```text
+067a768adbe00f6a13567c7ae51c20b2b7ff9911b9c82c4c80ee70d1fd7f2261
+beta 0.75, ion temperature 94 eV
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The five-surface boundary and the position of this repository in the SCPN
@@ -156,8 +229,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 

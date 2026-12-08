@@ -122,7 +122,7 @@ from scpn_theta_pinch_core.plan_envelope import (
     verify_envelope,
 )
 
-__version__: Final = "0.1.0.dev0"
+__version__: Final = "0.1.0"
 
 __all__ = [
     "APPLICABLE_CANDIDATES",

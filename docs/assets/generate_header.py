@@ -6,21 +6,21 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN Theta Pinch Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the single-turn compression coil with its axial
-field and induced azimuthal current, the beta pressure-balance gate,
-and the radial implosion sequence. The right-hand text panel states
-only facts backed by the repository itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the beta pressure-balance gate and the radial
+implosion sequence. The right-hand text panel states only facts backed by
+the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the compression coil with axial field, induced
-  azimuthal current and radial compression (used by ``README.md``).
 - ``repo_header_beta_gate.png`` — the beta saturation curve with the
   hard wall and the low-beta flag region.
 - ``repo_header_implosion.png`` — the end-view implosion sequence.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -209,113 +209,6 @@ def horizontal_column(
     )
 
 
-def generate_compression_coil() -> None:
-    """Generate ``repo_header.png``: the compression-coil device view."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-2.6, 2.6)
-
-    for rail_y, mark in ((2.0, "x"), (-2.0, "o")):
-        ax.plot([0.8, 9.2], [rail_y, rail_y], color=STEEL, lw=4.0, alpha=0.85)
-        for coil_x in np.linspace(1.1, 8.9, 12):
-            ax.plot(
-                [coil_x],
-                [rail_y],
-                mark,
-                color=MAGENTA,
-                ms=6,
-                mew=1.6,
-                alpha=0.85,
-            )
-    ax.text(
-        5.0,
-        2.24,
-        "single-turn compression coil · I_θ",
-        color=MAGENTA,
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.95,
-    )
-
-    horizontal_column(ax, 0.0, 0.55, 1.1, 8.9)
-
-    for arrow_x in (2.2, 4.1, 6.0, 7.9):
-        ax.annotate(
-            "",
-            xy=(arrow_x + 1.0, 0.0),
-            xytext=(arrow_x, 0.0),
-            arrowprops={"arrowstyle": "->", "color": CYAN, "lw": 1.5, "alpha": 0.85},
-        )
-    ax.text(
-        5.0,
-        0.32,
-        "B_z",
-        color=CYAN,
-        fontsize=9,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.95,
-    )
-
-    theta = np.linspace(0.0, 2.0 * np.pi, 200)
-    for ring_x in (2.6, 5.0, 7.4):
-        ax.plot(
-            ring_x + 0.20 * np.sin(theta),
-            0.85 * np.cos(theta),
-            color="white",
-            lw=1.1,
-            alpha=0.6,
-        )
-    ax.text(
-        7.95,
-        -0.95,
-        "J_θ (induced)",
-        color="white",
-        fontsize=8,
-        fontfamily="monospace",
-        alpha=0.75,
-    )
-
-    for arrow_x in (3.2, 5.0, 6.8):
-        for sign in (+1, -1):
-            ax.annotate(
-                "",
-                xy=(arrow_x, sign * 0.75),
-                xytext=(arrow_x, sign * 1.55),
-                arrowprops={
-                    "arrowstyle": "->",
-                    "color": PROBE,
-                    "lw": 1.3,
-                    "alpha": 0.8,
-                },
-            )
-    ax.text(
-        2.55,
-        1.15,
-        "radial compression",
-        color=PROBE,
-        fontsize=8,
-        fontfamily="monospace",
-        ha="right",
-        alpha=0.9,
-    )
-
-    ax.text(
-        5.0,
-        -2.35,
-        "azimuthal current, axial field · the dual of the axial pinch",
-        color="#445566",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "Azimuthal Current, Axial Field")
-    _save(fig, plt, "repo_header.png")
-
-
 def generate_beta_gate() -> None:
     """Generate ``repo_header_beta_gate.png``: the pressure balance."""
     plt = _pyplot()
@@ -499,6 +392,5 @@ def generate_implosion() -> None:
 
 
 if __name__ == "__main__":
-    generate_compression_coil()
     generate_beta_gate()
     generate_implosion()
