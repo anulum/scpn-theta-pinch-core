@@ -20,7 +20,7 @@ contract creates a federation, a claim, or an engineering statement.
 ## Records
 
 | Record | Schema | Identity |
-|---|---|---|
+| --- | --- | --- |
 | Device configuration | package `DeviceConfiguration` record | `configuration_digest_sha256` |
 | Device geometry | package `DeviceGeometry` record (seven SI fields) | `geometry_digest_sha256` |
 | Device model | `scpn.theta-pinch-3d-model.v1` version `1.0.0` | `model_sha256` = SHA-256 of the canonical model record |
@@ -53,7 +53,7 @@ thickness, `a` the declared plasma radius. `z_low = -(L_m + L_e)` and
 `z_high = L_c + L_m + L_e` are the tube ends.
 
 | Node name | Role | Material token | Analytic body |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `discharge_tube` | `vacuum_boundary` | `discharge_tube_insulator` | annular tube, bore to bore+wall, `z in [z_low, z_high]` |
 | `compression_coil` | `coil` | `coil_conductor` | annular tube, `r_c` to `r_c + t_coil`, `z in [0, L_c]` |
 | `mirror_coil_upstream` | `coil` | `coil_conductor` | annular tube, `r_c` to `r_c + t_mirror`, `z in [-L_m, 0]` |

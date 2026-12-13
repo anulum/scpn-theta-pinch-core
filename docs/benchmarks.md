@@ -32,7 +32,7 @@ Parameters: 100000 points, 3 warm-up passes,
 20 timed passes.
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API, always available) | 5.784 | 6.013 | 6.102 | 5.793 | 172880 | measured |
 | `rust_native` (optional build: `rust/`, maturin) | 0.493 | 0.525 | 0.530 | 0.499 | 2026665 | measured |
 
@@ -60,7 +60,7 @@ validation, so the ratio compares a validated build against the raw kernel
 cost.
 
 | Backend | P50 µs/face | P95 µs/face | P99 µs/face | mean µs/face | throughput faces/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API, always available) | 3.596 | 3.875 | 3.890 | 3.612 | 278122 | measured |
 | `rust_native` (optional build of the pinned library: its `rust/`, maturin) | 0.121 | 0.140 | 0.146 | 0.123 | 8246384 | measured |
 
@@ -84,7 +84,7 @@ third-party code and carry no bit-exact floor by design (the library's
 ADR 0006).
 
 | Operation | P50 ms | P95 ms | mean ms | operations/s | status |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | `brep_build_and_manifest` | 24.15 | 30.31 | 24.76 | 41.4 | measured |
 | `step_export_normalised` | 6.09 | 6.79 | 6.15 | 164.2 | measured |
 | `facet_seven_bodies` | 87.86 | 96.92 | 89.40 | 11.4 | measured |

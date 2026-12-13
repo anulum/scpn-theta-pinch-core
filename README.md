@@ -220,7 +220,7 @@ the same source and tooling coverage scope and four-root strict typing.
 ## Security
 
 See [`SECURITY.md`](SECURITY.md) for the supported states and the private
-reporting route (protoscience@anulum.li).
+reporting route (<protoscience@anulum.li>).
 
 ## Licensing
 
