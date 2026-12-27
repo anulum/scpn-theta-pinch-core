@@ -78,7 +78,8 @@ verifies locally and in hosted CI.
 | `ci.yml` | coordinator and stable required gate |
 | `reusable-static-policy.yml` | lint, format, typing, domain policy, workflow guard |
 | `reusable-tests.yml` | tests with complete statement and branch coverage; native crate gates, parity and benchmark smoke |
-| `compatibility.yml` | tests on Linux ARM64 with native parity and on the coming CPython |
+| `rust.yml` | native crate: advisories, licences, unused dependencies, every feature set and the tests on the oldest supported Rust, public interface, complete line and function coverage, Miri, cargo-careful, address sanitizer, the Kani proofs and mutation tests |
+| `compatibility.yml` | tests on Linux ARM64 with native parity, on CPython 3.14 without the interpreter lock and on the coming CPython |
 | `canary.yml` | weekly tests with the dependencies resolved to their lowest and newest versions |
 | `fuzz.yml` | changed documents fed to the four public parsers for a minute, and for half an hour every week |
 | `pre-commit.yml` | exact pre-commit parity |

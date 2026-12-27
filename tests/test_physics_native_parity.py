@@ -16,6 +16,8 @@ All parameter sets are synthetic fixtures; none describes a real machine.
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 
 from physics_fixtures import bits, configuration, inputs
@@ -127,6 +129,22 @@ def test_growth_and_wall_are_bit_exact(coil: float) -> None:
     assert bits(ratio) == bits(wall.radius_ratio)
     assert bits(required) == bits(wall.required_radius_ratio)
     assert stabilised is wall.stabilised
+
+
+def test_many_threads_get_the_values_of_one() -> None:
+    """Calls beside each other share no state, also without the interpreter lock."""
+
+    def evaluate(index: int) -> tuple[float, ...]:
+        beta = 0.1 + 0.0004 * index
+        bent = native.toroidal_equilibrium(beta, 0.007, 2.375, 19.0, 0.08, 0.08)
+        growth = native.m1_growth_estimate(
+            beta, 3.0e5, 19.0, 0.007, 0.08, bent[0], bent[1], 0.08
+        )
+        return (*bent, *growth)
+
+    one = [evaluate(index) for index in range(2000)]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        assert list(pool.map(evaluate, range(2000))) == one
 
 
 @pytest.mark.parametrize(

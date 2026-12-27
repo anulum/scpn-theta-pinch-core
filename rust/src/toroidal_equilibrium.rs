@@ -77,3 +77,19 @@ mod tests {
         assert!(e.excursion_l0 < 0.0);
     }
 }
+
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    /// The helical field shifts the plasma outward and the bumpy field inward.
+    #[kani::proof]
+    fn the_two_fields_shift_the_plasma_to_opposite_sides() {
+        let beta: f64 = kani::any();
+        kani::assume((1.0e-6..=1.0 - 1.0e-6).contains(&beta));
+        let e = toroidal_equilibrium(beta, 0.007, 2.375, 19.0, 0.08, 0.08);
+        assert!(e.excursion_l1 > 0.0 && e.excursion_l0 < 0.0);
+        assert!(e.required_excursion_product < 0.0);
+        assert!(e.required_field_ratio_product < 0.0);
+    }
+}

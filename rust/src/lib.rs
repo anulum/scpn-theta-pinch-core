@@ -16,6 +16,8 @@
 //! both sides. Nothing here solves an equation and no value describes a
 //! real machine; the design record is ADR 0005 of the repository.
 
+#![forbid(unsafe_code)]
+
 pub mod balance;
 pub mod end_loss;
 pub mod stability;
