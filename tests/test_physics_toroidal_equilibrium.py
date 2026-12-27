@@ -75,7 +75,7 @@ def test_record_carries_every_field() -> None:
 @pytest.mark.parametrize(
     ("kwargs", "fragment"),
     [
-        ({"beta": 1.0}, "0 < beta < 1"),
+        ({"beta": 1.0}, "beta"),
         ({"plasma_radius_m": 0.0}, "plasma_radius_m"),
         ({"major_radius_m": -1.0}, "major_radius_m"),
         ({"helical_wavenumber_per_m": math.nan}, "helical_wavenumber_per_m"),
@@ -94,5 +94,5 @@ def test_invalid_inputs_are_refused(kwargs: dict[str, float], fragment: str) -> 
         "l0_field_ratio": 0.05,
     }
     arguments.update(kwargs)
-    with pytest.raises(DeviceConfigurationError, match=fragment):
+    with pytest.raises(DeviceConfigurationError, match=f"^{fragment}: "):
         toroidal_equilibrium(**arguments)

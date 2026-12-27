@@ -13,6 +13,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+import math
 from typing import Any
 
 import pytest
@@ -92,18 +93,61 @@ def test_inputs_record_and_validation() -> None:
         "l0_field_ratio",
     ):
         overrides: dict[str, Any] = {field: 0.0}
-        with pytest.raises(DeviceConfigurationError, match=field):
+        with pytest.raises(DeviceConfigurationError, match=f"^{field}: "):
             dataclasses.replace(model, **overrides)
     assert isinstance(model, ModelInputs)
 
 
 def test_plasma_must_fit_inside_the_coil() -> None:
     """A plasma radius at or above the coil radius is refused."""
-    with pytest.raises(DeviceConfigurationError, match="smaller than coil_radius_m"):
+    with pytest.raises(DeviceConfigurationError) as refused:
         level0_physics(configuration(coil_radius_m=0.007), inputs())
+    assert str(refused.value) == (
+        "plasma_radius_m: must be smaller than coil_radius_m, got 0.007 >= 0.007"
+    )
 
 
 def test_unity_beta_is_refused_by_the_record() -> None:
     """A beta = 1 configuration has no sharp-boundary record."""
     with pytest.raises(DeviceConfigurationError, match="0 < beta < 1"):
         level0_physics(configuration(beta=1.0), inputs())
+
+
+def test_every_part_shows_its_fields_under_their_own_names() -> None:
+    """The record of a part holds each of its fields and nothing else."""
+    record = level0_physics(configuration(), inputs())
+    for part in (
+        record.inputs.end_loss_reference,
+        record.state,
+        record.equilibrium,
+        record.growth,
+        record.wall,
+    ):
+        assert part.to_record() == {
+            field.name: getattr(part, field.name) for field in dataclasses.fields(part)
+        }
+    assert record.end_loss.to_record() == {
+        "coil_length_m": record.end_loss.coil_length_m,
+        "ion_temperature_ev": record.end_loss.ion_temperature_ev,
+        "loss_time_s": record.end_loss.loss_time_s,
+        "reference": record.end_loss.reference.to_record(),
+    }
+
+
+def test_canonical_bytes_are_already_in_canonical_form() -> None:
+    """Sorted names and no blanks: writing the decoded record again changes nothing."""
+    data = level0_physics(configuration(), inputs()).canonical_bytes()
+    decoded = json.loads(data)
+    assert list(decoded) == sorted(decoded)
+    again = json.dumps(decoded, sort_keys=True, separators=(",", ":"))
+    assert data == (again + "\n").encode()
+
+
+def test_a_record_with_a_value_that_is_not_finite_has_no_canonical_bytes() -> None:
+    """Field ratios whose product overflows are reported, never written as JSON."""
+    record = level0_physics(
+        configuration(), inputs(l1_field_ratio=1.0e200, l0_field_ratio=1.0e200)
+    )
+    assert record.equilibrium.excursion_product == -math.inf
+    with pytest.raises(ValueError, match="Out of range float values"):
+        record.canonical_bytes()

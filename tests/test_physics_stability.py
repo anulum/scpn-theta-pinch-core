@@ -109,12 +109,12 @@ def test_reduced_estimate_follows_equation_four() -> None:
 @pytest.mark.parametrize(
     ("kwargs", "fragment"),
     [
-        ({"beta": 0.0}, "0 < beta < 1"),
+        ({"beta": 0.0}, "beta"),
         ({"alfven_speed_m_s": 0.0}, "alfven_speed_m_s"),
         ({"helical_wavenumber_per_m": -1.0}, "helical_wavenumber_per_m"),
         ({"plasma_radius_m": 0.0}, "plasma_radius_m"),
         ({"coil_radius_m": 0.0}, "coil_radius_m"),
-        ({"plasma_radius_m": 0.05}, "smaller than coil_radius_m"),
+        ({"plasma_radius_m": 0.05}, "plasma_radius_m"),
         ({"excursion_l1": math.nan}, "excursion_l1"),
         ({"excursion_l0": math.inf}, "excursion_l0"),
         ({"l1_field_ratio": 0.0}, "l1_field_ratio"),
@@ -133,7 +133,7 @@ def test_growth_inputs_are_validated(kwargs: dict[str, float], fragment: str) ->
         "l1_field_ratio": 0.05,
     }
     arguments.update(kwargs)
-    with pytest.raises(DeviceConfigurationError, match=fragment):
+    with pytest.raises(DeviceConfigurationError, match=f"^{fragment}: "):
         m1_growth_estimate(**arguments)
 
 
@@ -141,7 +141,10 @@ def test_wall_inputs_are_validated() -> None:
     """The wall condition validates beta, h and the radii."""
     with pytest.raises(DeviceConfigurationError, match="0 < beta < 1"):
         wall_stabilisation(1.0, 10.0, 0.01, 0.05)
-    with pytest.raises(DeviceConfigurationError, match="helical_wavenumber_per_m"):
+    with pytest.raises(DeviceConfigurationError, match=r"^helical_wavenumber_per_m: "):
         wall_stabilisation(0.5, 0.0, 0.01, 0.05)
-    with pytest.raises(DeviceConfigurationError, match="smaller than coil_radius_m"):
+    with pytest.raises(DeviceConfigurationError) as refused:
         wall_stabilisation(0.5, 10.0, 0.05, 0.05)
+    assert str(refused.value) == (
+        "plasma_radius_m: must be smaller than coil_radius_m, got 0.05 >= 0.05"
+    )

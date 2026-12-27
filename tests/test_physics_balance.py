@@ -83,13 +83,13 @@ def test_unity_beta_configuration_is_refused_by_the_state() -> None:
 @pytest.mark.parametrize("mass", [0.0, -1.0, math.inf])
 def test_invalid_mass_is_refused(mass: float) -> None:
     """Ion mass must be finite and strictly positive."""
-    with pytest.raises(DeviceConfigurationError, match="ion_mass_kg"):
+    with pytest.raises(DeviceConfigurationError, match=r"^ion_mass_kg: "):
         sharp_boundary_state(configuration(), mass, 1.0e22)
 
 
 def test_invalid_density_is_refused() -> None:
     """Ion density must be strictly positive."""
-    with pytest.raises(DeviceConfigurationError, match="ion_density_per_m3"):
+    with pytest.raises(DeviceConfigurationError, match=r"^ion_density_per_m3: "):
         sharp_boundary_state(configuration(), DEUTERON_MASS_KG, 0.0)
 
 
