@@ -100,3 +100,12 @@ def test_mu0_is_the_pre_2019_convention_and_its_offset_is_documented() -> None:
     assert math.pi * 4.0e-7 == MU0
     assert 5.0e-10 < (CODATA_2018_MU0 - MU0) / CODATA_2018_MU0 < 6.0e-10
     assert -1.5e-10 < (CODATA_2022_MU0 - MU0) / CODATA_2022_MU0 < -1.0e-10
+
+
+def test_a_truth_value_is_no_real_parameter() -> None:
+    """The finite guard refuses it in its own words and never converts it."""
+    for value in (True, False):
+        with pytest.raises(
+            DeviceConfigurationError, match=rf"^x: must be a number, got {value}$"
+        ):
+            require_finite("x", value)
