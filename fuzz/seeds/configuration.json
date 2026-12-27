@@ -1,0 +1,1 @@
+{"coil":{"coil_field_t":1.0,"coil_length_m":1.0,"coil_radius_m":0.1},"identifier":"theta_pinch","plasma":{"plasma_pressure_pa":300000.0},"registry":{"digest_sha256":"0000000000000000000000000000000000000000000000000000000000000000","version":"1.0.0"}}
