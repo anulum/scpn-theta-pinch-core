@@ -121,6 +121,13 @@ class WallStabilisation:
 def _require_radii(plasma_radius_m: float, coil_radius_m: float) -> None:
     """Validate the plasma and coil radii and their ordering.
 
+    Parameters
+    ----------
+    plasma_radius_m
+        Plasma radius, in metres.
+    coil_radius_m
+        Coil radius, in metres.
+
     Raises
     ------
     DeviceConfigurationError
@@ -155,10 +162,14 @@ def m1_growth_estimate(
         Alfvén speed ``v_A``; strictly positive.
     helical_wavenumber_per_m
         ``h``; strictly positive.
-    plasma_radius_m, coil_radius_m
-        ``a`` and ``b`` with ``a < b``.
-    excursion_l1, excursion_l0
-        ``delta_1`` and ``delta_0`` from the toroidal equilibrium; finite.
+    plasma_radius_m
+        Plasma radius ``a``; smaller than ``coil_radius_m``.
+    coil_radius_m
+        Coil radius ``b``.
+    excursion_l1
+        ``delta_1`` from the toroidal equilibrium; finite.
+    excursion_l0
+        ``delta_0`` from the toroidal equilibrium; finite.
     l1_field_ratio
         ``B_1 / B_0`` for the reduced estimate; strictly positive.
 
@@ -233,8 +244,10 @@ def wall_stabilisation(
         Sharp-boundary beta, strictly inside ``(0, 1)``.
     helical_wavenumber_per_m
         ``h``; strictly positive.
-    plasma_radius_m, coil_radius_m
-        ``a`` and ``b`` with ``a < b``.
+    plasma_radius_m
+        Plasma radius ``a``; smaller than ``coil_radius_m``.
+    coil_radius_m
+        Coil radius ``b``.
 
     Returns
     -------

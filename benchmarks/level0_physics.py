@@ -34,11 +34,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_theta_pinch_core.parameters import MU0  # noqa: E402
-from scpn_theta_pinch_core.physics import (  # noqa: E402
+from scpn_theta_pinch_core.parameters import MU0
+from scpn_theta_pinch_core.physics import (
     DEUTERON_MASS_KG,
     ELEMENTARY_CHARGE_C,
     SCYLLAC_LINEAR_REFERENCE,
@@ -47,6 +44,8 @@ from scpn_theta_pinch_core.physics import (  # noqa: E402
     toroidal_equilibrium,
     wall_stabilisation,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-theta-pinch-core.level0-physics-benchmark.v1"
 

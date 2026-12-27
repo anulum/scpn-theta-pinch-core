@@ -20,8 +20,10 @@ followed by the evidence record of each implemented capability.
 | Preparation | `make venv` | pinned validation tools and the package with its CAD extra, matching the complete CI test cohort |
 | Lint | `ruff check .` | all Python under `src/`, `tools/`, `tests/` and `benchmarks/` |
 | Format | `ruff format --check .` | same scope |
+| Docstrings | `pydoclint src tools tests benchmarks conftest.py` | every documented parameter agrees with its signature |
 | Typing | `mypy --strict src tools tests benchmarks conftest.py` | zero errors, strict mode |
-| Tests + coverage | `pytest -q --cov=src --cov=tools --cov-branch --cov-fail-under=100` | 100 % statement and branch coverage of `src/` and `tools/` |
+| Second type checker | `basedpyright` | zero errors on the same files |
+| Tests + coverage | `pytest -q --cov=src --cov=tools --cov-branch --cov-fail-under=100` | 100 % statement and branch coverage of `src/` and `tools/`, in random order, with warnings as errors |
 | Domain manifest | `python3 tools/validate_reactor_domain.py reactor-domain.json` | schema, registry version/digest, exact configuration set, capability inventory shape and ceiling rule, safety boundary |
 | Studio descriptor | `python3 tools/derive_studio_descriptor.py --check` | committed descriptor byte-identical to a fresh derivation |
 | Capability inventory | `python3 tools/generate_capability_inventory.py --check` | committed inventory byte-identical to a fresh generation |
@@ -32,7 +34,13 @@ followed by the evidence record of each implemented capability.
 | Native parity | `pytest -q tests/test_physics_native_parity.py` | bit-exact float64 agreement of every native kernel with the Python floor (skipped hermetically when the optional native module is absent) |
 | Installed wheel (CI only) | `python -I tools/installed_package_check.py --mode base\|cad --checkout <checkout>` in clean environments holding the built wheel with the kernel library (base) or with the CAD extra (cad) | package imported from site-packages, `py.typed` shipped, metadata version and kernel requirement, configuration and geometry round trip, deterministic level-0 record and device model; base must raise `CadUnavailableError` for a CAD request, cad must build a STEP model |
 | Documentation | `python3 tools/preflight.py --only docs` | UTF-8 readability and link-target integrity of every Markdown file, including angle-enclosed paths with spaces and parentheses |
+| Documentation site | `mkdocs build --strict --clean` | every page of `docs/` builds without a warning |
+| Site links | `lychee --offline --include-fragments` | every internal link and anchor of the built site |
+| Change fragments | `towncrier build --draft --version check` | every fragment in `changelog.d/` renders |
 | Orchestrated | `python3 tools/preflight.py` | fail-closed run of all gates above |
+
+`make accessibility` checks every built page against WCAG 2.2 AA with axe. It
+needs Node.js and Chrome and is not part of the preflight; `docs.yml` runs it.
 
 ## Workflow gates
 
@@ -55,9 +63,10 @@ verifies locally and in hosted CI.
 | `pre-commit.yml` | exact pre-commit parity |
 | `codeql.yml` | Python code scanning |
 | `security-audit.yml` | secrets, dependency, licence, and workflow policy |
-| `docs.yml` | strict documentation and link validation, no deployment |
+| `docs.yml` | documentation site, links, accessibility and change fragments, no deployment |
 | `sbom.yml` | reproducible dependency inventory, no release |
 | `scorecard.yml` | read-only supply-chain analysis |
+| `dependency-review.yml` | dependency changes of pull requests |
 
 ## Device configuration model
 

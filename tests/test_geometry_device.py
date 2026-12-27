@@ -74,8 +74,7 @@ def test_unknown_fields_are_refused() -> None:
 @pytest.mark.parametrize("value", [None, "0.1", True])
 def test_non_numeric_fields_are_refused(value: object) -> None:
     """Missing, string and boolean values are not numbers."""
-    record = reference_geometry().to_record()
-    record["end_flange_thickness_m"] = value  # type: ignore[assignment]
+    record = {**reference_geometry().to_record(), "end_flange_thickness_m": value}
     with pytest.raises(DeviceGeometryError, match="end_flange_thickness_m: must be"):
         geometry_from_record(record)
 
@@ -93,10 +92,12 @@ def test_invalid_json_and_non_finite_literals_are_refused() -> None:
 
 
 def test_geometry_is_frozen() -> None:
-    """The dataclass is immutable."""
-    with pytest.raises(dataclasses.FrozenInstanceError):
-        reference_geometry().end_flange_thickness_m = 1.0  # type: ignore[misc]
-    assert isinstance(reference_geometry(), DeviceGeometry)
+    """No field of the geometry can be assigned."""
+    geometry = reference_geometry()
+    assert isinstance(geometry, DeviceGeometry)
+    for field in dataclasses.fields(geometry):
+        with pytest.raises(dataclasses.FrozenInstanceError):
+            setattr(geometry, field.name, 1.0)
 
 
 def test_geometry_from_bytes_rejects_duplicate_members() -> None:

@@ -37,22 +37,21 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_theta_pinch_core.configuration import (  # noqa: E402
+from scpn_theta_pinch_core.configuration import (
     DeviceConfiguration,
     RegistryBinding,
 )
-from scpn_theta_pinch_core.geometry import (  # noqa: E402
+from scpn_theta_pinch_core.geometry import (
     DeviceGeometry,
     build_device_model,
 )
-from scpn_theta_pinch_core.parameters import (  # noqa: E402
+from scpn_theta_pinch_core.parameters import (
     MU0,
     CompressionCoil,
     PlasmaState,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-theta-pinch-core.device-model-3d-benchmark.v1"
 PLASMA_RADIUS_M: Final = 0.007

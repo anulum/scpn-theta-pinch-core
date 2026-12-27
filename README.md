@@ -117,7 +117,7 @@ evidence-maturity state beyond `computational_prototype`.
 
 ## Installation
 
-The package needs Python 3.12 or later. It is installed from this
+The package needs Python 3.13 or later. It is installed from this
 repository; it is not on PyPI yet.
 
 ```bash
@@ -204,10 +204,12 @@ Every gate currently active in this repository is listed in
 
 ```bash
 make venv        # pinned tools and the package's CAD validation extra
-make lint        # ruff check + ruff format --check
-make typecheck   # mypy --strict src tools tests benchmarks conftest.py
+make lint        # ruff check, ruff format --check, pydoclint
+make typecheck   # mypy --strict and basedpyright
 make test        # 100 % statement and branch coverage of src and tools
 make validate    # domain manifest, descriptor, inventory, and workflow checks
+make links       # strict documentation site and its internal links
+make changelog   # change fragments render
 make rust        # native crate: fmt, clippy, rustdoc, tests
 make preflight   # the full fail-closed gate sequence
 ```
