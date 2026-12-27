@@ -130,6 +130,12 @@ class CompressionCoil:
         -------
         float
             ``p_B = B^2 / (2 mu0)`` in pascals.
+
+        Examples
+        --------
+        >>> coil = CompressionCoil(1.0, 0.1, 1.0)
+        >>> print(f"{coil.magnetic_pressure_pa() / 1e3:.1f} kPa")
+        397.9 kPa
         """
         return self.coil_field_t**2 / (2.0 * MU0)
 

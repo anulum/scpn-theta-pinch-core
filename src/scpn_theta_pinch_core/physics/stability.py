@@ -258,6 +258,11 @@ def wall_stabilisation(
     ------
     DeviceConfigurationError
         If any input is invalid.
+
+    Examples
+    --------
+    >>> wall_stabilisation(0.8, 0.5, 0.01, 0.1).stabilised
+    True
     """
     require_sharp_boundary_beta(beta)
     require_positive("helical_wavenumber_per_m", helical_wavenumber_per_m)

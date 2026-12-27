@@ -144,6 +144,12 @@ def end_loss_estimate(
     ------
     DeviceConfigurationError
         If an input is invalid.
+
+    Examples
+    --------
+    >>> estimate = end_loss_estimate(10.0, 2700.0, SCYLLAC_LINEAR_REFERENCE)
+    >>> print(f"{estimate.loss_time_s:.1e} s")
+    2.3e-05 s
     """
     require_positive("coil_length_m", coil_length_m)
     require_positive("ion_temperature_ev", ion_temperature_ev)
