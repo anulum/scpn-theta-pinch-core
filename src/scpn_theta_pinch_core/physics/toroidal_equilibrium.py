@@ -51,7 +51,9 @@ class ToroidalEquilibrium:
     balance_ratio
         ``delta_1 delta_0`` over its required value; unity at equilibrium.
     required_field_ratio_product
-        ``B_1 B_0l / B_0^2`` that satisfies the equilibrium condition.
+        ``B_1 B_0l / B_0^2`` that satisfies the equilibrium condition, counted
+        negative as in Fig. 2 of the source. The two declared ratios are
+        positive; they meet the condition when their product has this size.
     auxiliary_field_ratio
         ``B_v / B_0 = B_1,2 / B_0`` of eq. (3) for the declared ratios.
     """

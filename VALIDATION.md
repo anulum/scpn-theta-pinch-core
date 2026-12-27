@@ -283,6 +283,11 @@ What is exercised, all under the 100 % statement-and-branch coverage gate
   identical operation order; `tests/test_physics_native_parity.py`
   compares float64 bit patterns over a 36-point state grid plus the
   equilibrium, growth, wall and end-loss inputs.
+- **Reference values**: `tools/make_physics_reference.py` evaluates the
+  equations a second time with sixty decimal digits and imports nothing of
+  the package. `tests/test_physics_reference.py` and
+  `rust/tests/physics_reference.rs` read the same table and allow sixteen
+  units in the last place.
 - **Benchmark**: `benchmarks/level0_physics.py` per the ecosystem
   benchmark standard; results in `docs/benchmarks.md` and the committed
   local artefact `benchmarks/results/level0_physics.local.json`.
