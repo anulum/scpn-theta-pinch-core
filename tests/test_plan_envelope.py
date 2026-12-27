@@ -42,7 +42,7 @@ from scpn_theta_pinch_core.plan_envelope import (
 )
 
 FIXTURE = Path(__file__).parent / "data" / "plan_envelope_fixture.json"
-FIXTURE_SHA256 = "23a69ecdc535ef9b62e7ad6fd8bf9bcc70803dd6533efefdf420e2f4ffb6bea8"
+FIXTURE_SHA256 = "d318da0363df4a2593db62e17e0eb30d8a025169f801bdd79524f25c914efbfa"
 
 
 def fixture_document() -> dict[str, Any]:

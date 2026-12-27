@@ -71,7 +71,7 @@
     "manifest_path": "reactor-domain.json",
     "manifest_schema": "scpn.reactor-domain.v1",
     "manifest_schema_version": "1.0.0",
-    "manifest_sha256": "c6ffb8f72ba61ceecc8467c19f1367d2abbd2a2b7ccd28f4ed78bed234208887",
+    "manifest_sha256": "144a46972760e75e24c0d7ae1a3b1a7c3285c408690ce8e0e76195fa8fd4fa3d",
     "repository": "SCPN-THETA-PINCH-CORE"
   },
   "spo_registry": {
